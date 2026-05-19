@@ -20,7 +20,9 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/user", "/akhil", "/college").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.POST, "/login").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.POST, "/user").permitAll()
+                        .requestMatchers("/akhil", "/college").permitAll()
                         .anyRequest().authenticated()
                 )
                 .httpBasic(basic -> basic.disable())
